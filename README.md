@@ -19,3 +19,7 @@ Tested with Claude Code v2.1.353 in tmux and in Herdr app v0.1.21.
 ## Installation
 
 Load it with `--plugin-dir`, or in some other way.
+
+## Development
+
+The type files in `.claude-plugin/types/` are generated and are not in git. To get them, run `claude --plugin-dir .` in the repo folder, in an interactive session. Claude Code then writes the type files, and `tsconfig.json` starts to work. Print mode (`claude -p`) and `claude plugin validate` do not write them.
