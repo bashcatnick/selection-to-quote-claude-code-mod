@@ -1,0 +1,4 @@
+{
+  "description": "The selection-to-quote module",
+  "modules": ["./register.ts"]
+}

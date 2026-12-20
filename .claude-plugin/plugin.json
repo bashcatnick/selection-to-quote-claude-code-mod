@@ -1,0 +1,6 @@
+{
+  "name": "selection-to-quote",
+  "version": "0.1.0",
+  "description": "Quotes the text selected into the prompt draft",
+  "author": { "name": "Bashcatnick" }
+}
