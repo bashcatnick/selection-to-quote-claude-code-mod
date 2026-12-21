@@ -7,6 +7,10 @@ A Claude Code mod that adds the text you selected in Claude Code to the end of y
 1. Select text in Claude Code with the mouse.
 2. Press **Ctrl+Shift+A**.
 
+## Demo
+
+https://github.com/user-attachments/assets/635621bb-662f-4536-81d8-84030e5707e5
+
 ## Limits
 
 - It works only in Claude Code's fullscreen mode (`"tui": "fullscreen"` in settings). In other modes, Claude Code does not give the selection to mods.
