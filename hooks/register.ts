@@ -1,10 +1,27 @@
 import type { EngineInterface, Register } from 'claude-code'
 
+function lastLineOf(draft: string): string {
+  return draft.trimEnd().split('\n').at(-1) ?? ''
+}
+
+function endsWithQuote(draft: string): boolean {
+  return lastLineOf(draft).startsWith('>')
+}
+
+function endsWithSeparator(draft: string): boolean {
+  return lastLineOf(draft) === '---'
+}
+
+function blankLineAfter(draft: string): string {
+  if (draft.endsWith('\n\n')) return ''
+  if (draft.endsWith('\n')) return '\n'
+  return '\n\n'
+}
+
 function separatorAfter(draft: string): string {
   if (draft.trim() === '') return ''
-  if (draft.endsWith('\n\n')) return '---\n\n'
-  if (draft.endsWith('\n')) return '\n---\n\n'
-  return '\n\n---\n\n'
+  if (endsWithQuote(draft) || endsWithSeparator(draft)) return blankLineAfter(draft)
+  return blankLineAfter(draft) + '---\n\n'
 }
 
 function quote(text: string): string {
